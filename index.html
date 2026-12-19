@@ -216,6 +216,52 @@ body .foot{--ink:#fff3f4;--muted:#c6bdc4;--rose:#f4b6cc;--panel:#141217;--line:#
 #caption{font-size:12px}
 #ar-copy{font-size:12px}
 }
+/* Keep the timeline and navigation stationary throughout the demo. */
+#desk .job .act{white-space:nowrap}
+#desk .queue .job{line-height:1.25}
+@media(min-width:821px){
+ #desk .job{padding-block:7px}
+ #desk .queue>.paper{padding-block:10px}
+ #desk .queue .plot{height:96px}
+ #desk .queue .lineup{flex-wrap:wrap}
+}
+@media(min-width:821px) and (max-height:950px){
+ #desk .paper{padding:10px;margin-top:9px}
+ #screen{padding:12px;min-height:305px}
+ #caption{min-height:60px;padding-block:8px}
+ #atlas-review :is(header,footer){padding-block:8px}
+ #desk .plot{height:94px}
+}
+@media(min-width:821px) and (max-height:820px){
+ #desk .crumb{display:none}
+ #desk .paper{padding:7px;margin-top:6px}
+ #desk .plot,#desk .queue .plot{height:74px}
+ #desk .job{padding-block:4px}
+ #screen{min-height:255px;padding:8px}
+ #caption{min-height:42px}
+ .hero .hero-kicker{margin-bottom:10px}
+ #role{font-size:clamp(24px,2.6vw,34px)}
+}
+@media(min-width:761px) and (max-width:1120px){
+ .atlas-stage{padding-inline:var(--gutter)}
+ .hero .hero-kicker{width:100%}
+ #desk .rail{display:none}
+}
+@media(max-width:820px) and (max-height:930px){
+ #desk .queue .job{min-height:25px}
+ #desk .queue .job .act{padding:3px 6px}
+ #desk .queue .lineup{font-size:12px}
+}
+@media(max-width:365px) and (max-height:670px){
+ #desk .paper{padding-block:3px;margin-block:3px}
+ #screen{padding-block:3px;min-height:205px}
+ #atlas-review :is(header,footer){padding-block:3px}
+ .hero .hero-kicker p{font-size:12px;line-height:1.2}
+ .hero .hero-kicker #role{font-size:19px}
+ #desk .queue .paper:last-child>.hint:last-child{display:none}
+ .hero .hero-kicker{margin-bottom:10px}
+ #desk .queue .job{min-height:21px}
+}
 </style>
 <script>
 (()=>{
@@ -242,7 +288,7 @@ body .foot{--ink:#fff3f4;--muted:#c6bdc4;--rose:#f4b6cc;--panel:#141217;--line:#
  if(!n)return head('Executive Overview','<span class="act">Run Scenario</span>')+'<div class="hint">Week of Jul 13, 2026 · All IT</div><div class="paper insight"><b>✦ Atlas Intelligence</b><div style="margin:7px 0 12px">Software Engineering is forecast to exceed capacity by 28% in week six.</div>'+action('View Capacity Detail →')+'</div><div class="tiles">'+['Current IT|87%|2,262 / 2,600 h','IT peak|109%|Week 6','Engineering|128%|Highest risk'].map((s,i)=>{const [a,b,c]=s.split('|');return '<div class="paper">'+a+'<span class="number '+(i?'warn':'')+'">'+b+'</span>'+c+'</div>'}).join('')+'</div>';
  if(n<3)return head('Capacity',n===2?action('Run Scenario'):'')+'<div class="paper"><div class="lineup"><b '+(n===1?'data-hit':'')+'>Software Engineering ▾</b><b class="warn">128% peak</b></div>'+chart(before)+'<div class="hint">Weekly demand · Red line = 100% capacity</div></div><div class="paper insight">'+(n===1?'First overload in <b>week 4</b> · Select the team to inspect project demand.':'<b>✦ Atlas Intelligence</b> &nbsp; Atlas Redesign (44%) and Agentic Workflows (38%) compete for the same engineers.')+'</div>';
  const changed=n>=5;
- return head('Prioritization',changed?'<b class="ok">Modified Scenario</b>':'')+'<div class="queue"><div class="paper"><b>Priority Queue</b><div class="hint">Forecast only</div><div class="job">⠿ &nbsp; Atlas Redesign</div><div class="job">⠿ &nbsp; Banner</div><div class="job">⠿ &nbsp; Agentic Workflows '+(n===3?action('Defer'):changed?'<b class="ok">+4 wks</b>':'')+'</div>'+(n===4?'<div class="paper insight"><b>Defer start</b><div class="hint">1 week · 2 weeks</div>'+action('4 weeks →')+'</div>':changed?'<div class="hint">Revised delivery · Q4</div>':'')+'</div><div class="paper"><div class="lineup"><b>Capacity Impact Preview</b>'+(n===5?action('Baseline'):n===6?'<b class="ok">96% peak</b>':'')+'</div><span class="hint">Software Engineering · '+(n===6?'Dashed outline = baseline':'Weekly forecast')+'</span>'+chart(changed?after:before,n===6)+'<div class="hint">'+(n===6?'Peak reduction · 32 percentage points':'Red line = 100% capacity')+'</div></div></div><div class="paper insight"><b>✦ Atlas AI</b> &nbsp; '+(changed?'Later work resumes beyond this eight-week view. Live plan unchanged.':'Deferring Agentic Workflows reduces engineering demand but delays AI delivery.')+'</div>';
+ return head('Prioritization',changed?'<b class="ok">Modified Scenario</b>':'')+'<div class="queue"><div class="paper"><b>Priority Queue</b><div class="hint">Forecast only</div><div class="job">⠿ &nbsp; Atlas Redesign</div><div class="job">⠿ &nbsp; Banner</div><div class="job">⠿ &nbsp; Agentic Workflows '+(n===3?action('Defer'):n===4?action('4 weeks →'):changed?'<b class="ok">+4 wks</b>':'')+'</div>'+(changed?'<div class="hint">Revised delivery · Q4</div>':'')+'</div><div class="paper"><div class="lineup"><b>Capacity Impact Preview</b>'+(n===5?action('Baseline'):n===6?'<b class="ok">96% peak</b>':'')+'</div><span class="hint">Software Engineering · '+(n===6?'Dashed outline = baseline':'Weekly forecast')+'</span>'+chart(changed?after:before,n===6)+'<div class="hint">'+(n===6?'Peak reduction · 32 percentage points':'Red line = 100% capacity')+'</div></div></div><div class="paper insight"><b>✦ Atlas AI</b> &nbsp; '+(changed?'Later work resumes beyond this eight-week view. Live plan unchanged.':'Deferring Agentic Workflows reduces engineering demand but delays AI delivery.')+'</div>';
  }
  let index=0,playing=!reduced.matches,visible=false,run=0,motion;
  function stop(){
@@ -304,9 +350,30 @@ body .foot{--ink:#fff3f4;--muted:#c6bdc4;--rose:#f4b6cc;--panel:#141217;--line:#
  el('prev').onclick=()=>{playing=false;index--;render()};
  el('next').onclick=()=>{playing=false;index++;render()};
  document.addEventListener('visibilitychange',schedule);
- new ResizeObserver(schedule).observe(desk);
+ // Reserve the largest screen and caption before starting the cursor.
+ function fitAtlas(){
+   const caption=document.getElementById('caption'), copy=el('copy'), label=el('step');
+   const saved=[...screen.childNodes],text=copy.textContent,title=label.textContent;
+   screen.style.minHeight=caption.style.minHeight='';
+   let h=0,k=0;
+   steps.forEach(([name,description],i)=>{
+     screen.innerHTML=view(i);
+     label.textContent=(i+1)+' / 7 · '+name;
+     copy.textContent=description;
+     h=Math.max(h,Math.ceil(screen.getBoundingClientRect().height));
+     k=Math.max(k,Math.ceil(caption.getBoundingClientRect().height));
+   });
+   screen.replaceChildren(...saved);
+   copy.textContent=text;label.textContent=title;
+   screen.style.minHeight=h+'px';caption.style.minHeight=k+'px';
+   schedule();
+ }
+ let resizeFrame;
+ function refit(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(fitAtlas)}
+ window.addEventListener('resize',refit);
+ document.fonts.ready.then(refit);
  new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.4;schedule()},{threshold:.4}).observe(panel);
- render();
+ render();fitAtlas();
 })();
 </script>
 <div class="hero__foot"><div><p class="eyebrow">15+ years · Regulated banking and higher education</p><h2 class="hero__offer">From stakeholder questions to a testable workflow.</h2><p class="pitch">My background spans product management, UX architecture, and enterprise system design. I map the decisions people make, define what AI can access, and document exceptions and approval rules for engineering and QA.</p></div><div class="hero-action-stack"><div class="actions"><a class="button primary" href="mailto:charious.mclaurin@gmail.com?subject=Let%27s%20discuss%20an%20opportunity">Let’s discuss an opportunity</a><a class="button" href="#business-needs">See how I can help</a><a class="button" href="https://www.charious.design/" target="_blank" rel="noopener noreferrer">View UX portfolio</a></div><p class="hero-location">Chicagoland · Remote engagements<br>Open to jobs and consulting work</p></div></div></section>
