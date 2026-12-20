@@ -106,7 +106,7 @@
    plane.style.transform=motion.matches?'none':portrait?'translateY('+(.12*h*p)+'px) scale('+(1+.14*p)+')':last?'scale('+(1.18-.18*f)+')':'translateX('+((f-.5)*5)+'%) scale('+(kind==='office'?1.07+.12*f:1.19-.12*f)+')';
    if(blur)blur.style.opacity=.16+.82*unit(p*2);
    ctx.save();ctx.scale(ctx.canvas.width/630,ctx.canvas.height/(kind==='office'||kind==='board'?470:420));ctx.clearRect(0,0,630,470);
-   if(!motion.matches)({studio,office,city,board})[kind](ctx,p);
+   if(!motion.matches)({studio,office,city,board})[kind]?.(ctx,p);
    ctx.restore()
   }
  }
@@ -125,7 +125,7 @@
   if(img.complete&&img.naturalWidth)mount();else img.addEventListener('load',mount,{once:true})
  }
  setup(document.querySelector('#opening .photo'),'studio','charious-bio.jpeg');
- document.querySelectorAll('figure').forEach((a,i)=>setup(a,['city','office','board','office'][i]));
+ document.querySelectorAll('figure').forEach((a,i)=>setup(a,['bank','office','board','office'][i]));
  setup(document.querySelector('#connect .photo'),'city','chicago-night.jpg');
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);motion.addEventListener('change',schedule);
  new ResizeObserver(schedule).observe(document.body);
