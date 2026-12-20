@@ -1,0 +1,236 @@
+<!doctype html><html lang="en" data-daylight="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EL Portal — Workflow Architecture | Charious McLaurin</title><meta name="description" content="Explore Charious McLaurin’s enterprise architecture work: source ownership, data models, agent orchestration, workflow design, and human control."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="case-study.css"><link rel="icon" type="image/jpeg" href="assets/charious-mclaurin-logo.jpeg"><style>
+#placement-walkthrough{--pad:clamp(16px,3vw,30px);scroll-margin-top:12px}
+#placement-walkthrough h2{margin-bottom:20px}
+#placement-walkthrough .role-explorer{margin-top:0;border-top:3px solid var(--rose)}
+.placement-context{padding:var(--pad) var(--pad) 0}
+.placement-context h3{margin-bottom:6px;font-size:clamp(1.15rem,2vw,1.55rem)}
+.placement-context p,#placement-walkthrough details p{font-size:1rem;margin:0}
+#placement-walkthrough .scenario-picker{padding:18px var(--pad);gap:6px}
+#placement-walkthrough :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+#placement-view dl:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:var(--pad);margin:0;padding:20px var(--pad) var(--pad);border-top:1px solid var(--line)}
+#placement-view dt{font-weight:600;color:var(--rose);margin-bottom:5px}
+#placement-view dd{margin:0;color:var(--ink);font-size:1rem;line-height:1.5}
+#placement-walkthrough details{margin-top:16px}
+#placement-walkthrough details p{margin-bottom:14px}
+@media(max-width:760px){
+#placement-walkthrough{scroll-margin-top:0}
+#placement-walkthrough .eyebrow{font-size:.73rem;letter-spacing:.07em}
+#placement-view dl:not([hidden]){grid-template-columns:1fr;gap:12px;padding-block:14px}
+#placement-view dt{margin:0}
+#placement-view dd,.placement-context p{font-size:.94rem;line-height:1.4}
+#placement-walkthrough .scenario-picker{padding:12px 8px;gap:4px}
+#placement-walkthrough .scenario{flex:1 0 auto;padding:6px 4px;font-size:clamp(12px,3.6vw,14px)}
+}
+#el-demo{position:relative;background:#f5f6f8;color:#1b1e24;font:14px/1.4 "Public Sans",system-ui,sans-serif;overflow:hidden}
+#el-demo .ed-top,#el-demo .ed-heading,#el-demo .ed-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#el-demo .ed-top{background:white;border-bottom:1px solid #dde1e7;padding:10px 22px;color:#1f4467}
+.ed-top strong:before{content:"";display:inline-block;background:#2f5d8a;border-radius:50%;width:10px;height:10px;margin-right:8px}
+.ed-body{display:grid;grid-template-columns:20% 1fr}
+.ed-nav{padding:14px;background:white;border-right:1px solid #dde1e7}
+.ed-nav span{display:block;padding:8px 10px;border-radius:6px;color:#5c6270;font-size:13px}
+.ed-nav .selected{background:#e7f0f8;color:#1f4467;font-weight:600}
+.ed-main{padding:14px 24px;min-width:0}
+.ed-heading strong{font:bold 23px/1.15 Georgia,serif;color:#152742}
+#el-demo button{cursor:pointer;font:600 13px/1.2 system-ui;border-radius:6px;min-height:36px;padding:8px 13px;border:1px solid #2f5d8a;background:#2f5d8a;color:white}
+#el-demo #ed-play{background:white;color:#1f4467;border-color:#b4c3d4}
+#el-demo button:hover{box-shadow:0 0 0 3px #2f5d8a38}
+#el-demo button:focus-visible{outline:3px solid #1f4467}
+#ed-content{margin:10px 0;background:white;border:1px solid #dde1e7;border-radius:10px;box-shadow:0 2px 6px #141e2e0b;padding:10px 15px;min-height:104px}
+.ed-row{padding:5px 0}
+.ed-row+.ed-row{border-top:1px solid #eef0f4}
+.ed-row span:last-child{color:#5c6270;text-align:right}
+.ed-row .ed-tag:last-child{color:#884811;background:#faeee0;border-radius:6px;padding:3px 7px;font-size:12px;font-weight:600}
+.ed-seats{display:flex;gap:4px;margin:5px 0}
+.ed-seats i{height:8px;flex:1;border-radius:3px;background:#2f5d8a}
+.ed-seats i:last-child{background:#dde1e7}
+#ed-pointer{position:absolute;top:0;left:0;pointer-events:none;filter:drop-shadow(0 2px 2px #15274255)}
+#ed-pointer[hidden]{display:none}
+#placement-walkthrough .placement-context{padding-top:16px}
+#placement-walkthrough .scenario-picker{padding-block:12px}
+#placement-view dl:not([hidden]){padding-block:15px}
+#placement-view dd{font-size:.94rem}
+@media(max-width:760px){
+.ed-body{display:block}
+.ed-nav{display:none}
+#el-demo .ed-top{padding:8px 12px;font-size:12px}
+.ed-main{padding:9px 12px}
+.ed-heading strong{font-size:19px}
+#ed-content{padding:6px 9px;font-size:13px;min-height:94px;margin:6px 0}
+#placement-view dl:not([hidden]){gap:7px;padding-block:12px}
+#placement-view dd,#placement-view dt{font-size:14px;display:inline}
+#placement-view dt{margin-right:6px}
+#placement-view dl:not([hidden])>div{line-height:1.25}
+#placement-walkthrough h2{margin-bottom:10px}
+#placement-walkthrough .placement-context{padding-top:12px}
+}
+#el-demo.ed-done .ed-seats i:last-child{background:#2f5d8a}
+#el-demo.ed-done #ed-content{background:#e6f0ea;border-color:#bcd9c9}
+#el-demo.ed-done #ed-title{color:#315743}
+@media(max-width:560px){#placement-walkthrough .scenario-picker{display:grid;grid-template-columns:1fr 1fr;gap:7px}#el-demo .ed-top{gap:4px;font-size:11px}.ed-heading strong{font-size:17px}}
+#placement-walkthrough{padding-bottom:38px}
+.el-brief{padding-bottom:42px}
+.el-brief strong{color:var(--ink)}.el-brief h2{font-size:clamp(1.9rem,4vw,3.2rem)}
+.el-brief .schema-example{margin:0}
+.el-brief .schema-example>summary{padding-block:17px;cursor:pointer}
+.el-brief .schema-example[open]{padding-bottom:18px}
+.el-brief .role-explorer{margin-top:6px}
+.el-brief .actions{margin-top:26px;align-items:center;gap:20px}
+.el-brief .case-callout p{margin:0}
+.el-brief .case-callout h3{margin-bottom:6px}
+.el-brief [id]{scroll-margin-top:16px}
+@media(max-width:760px){.el-brief .case-callout a{margin-top:16px}.el-brief .case-facts{gap:14px}}
+</style>
+<base target="_top"><style>html,body{margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important}body:before,body:after{display:none!important}</style></head><body class="case-page"><section class="case-section" id="placement-walkthrough" aria-labelledby="placement-title">
+<p class="eyebrow">Portfolio walkthrough · Sample data</p>
+<h2 id="placement-title">Walk in their shoes</h2>
+<div class="role-explorer">
+<div class="placement-context">
+<h3>A learner’s clinical placement needs to be rescheduled.</h3>
+<p>Willow Creek Clinic · Maya Chen · May 11 → May 13 proposed</p>
+</div>
+<div class="scenario-picker" role="group" aria-label="View this placement as">
+<button class="scenario active" type="button" aria-pressed="true" aria-controls="placement-view">Learner</button>
+<button class="scenario" type="button" aria-pressed="false" aria-controls="placement-view">Faculty</button>
+<button class="scenario" type="button" aria-pressed="false" aria-controls="placement-view">Administrator</button>
+<button class="scenario" type="button" aria-pressed="false" aria-controls="placement-view">Specialist</button>
+</div>
+<div id="el-demo" aria-label="Illustrative EL Portal dashboard" role="group">
+<div class="ed-top"><strong>EL Portal</strong><span id="ed-user"></span></div>
+<div class="ed-body">
+<div class="ed-nav" aria-hidden="true"></div>
+<div class="ed-main">
+<div class="ed-heading"><strong id="ed-title"></strong><button type="button" id="ed-play">Pause</button></div>
+<div id="ed-content" aria-live="polite"></div>
+<button id="ed-action" type="button" aria-controls="ed-content"></button>
+</div>
+</div>
+<svg id="ed-pointer" hidden aria-hidden="true" width="23" height="29" viewBox="0 0 27 33"><path d="M2 2L24 19L14 20L19 30L14 32L9 22L2 28Z" fill="#152742" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+</div>
+<div id="placement-view" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>What they see</dt><dd>Tuesday is canceled. Thursday is tentative.</dd></div>
+<div><dt>What they can do</dt><dd>Maya checks her calendar and site tasks.</dd></div>
+<div><dt>Who acts next</dt><dd>The Specialist checks Thursday’s availability.</dd></div>
+</dl>
+<dl hidden>
+<div><dt>What they see</dt><dd>Maya will miss Tuesday’s skills practice.</dd></div>
+<div><dt>What they can do</dt><dd>Jordan flags the missed activity for review.</dd></div>
+<div><dt>Who acts next</dt><dd>The coordinator reviews Maya’s tasks.</dd></div>
+</dl>
+<dl hidden>
+<div><dt>What they see</dt><dd>One place is open. Readiness is pending.</dd></div>
+<div><dt>What they can do</dt><dd>Riley checks capacity and staff permissions.</dd></div>
+<div><dt>Who acts next</dt><dd>The Specialist checks the proposed rotation.</dd></div>
+</dl>
+<dl hidden>
+<div><dt>What they see</dt><dd>Thursday’s published rotation has one opening.</dd></div>
+<div><dt>What they can do</dt><dd>Alex checks the site and rotation limits.</dd></div>
+<div><dt>Who acts next</dt><dd>The coordinator checks eligibility and assigns Maya in this example.</dd></div>
+</dl>
+</div>
+</div>
+<details class="schema-example"><summary>Why these views differ</summary>
+<p><strong>Information.</strong> I designed the learner view around personal dates and tasks. Faculty need their assigned roster and site notes to plan instruction.</p>
+<p><strong>Permissions.</strong> I separated reporting from scheduling. Viewing available places does not grant permission to change an assignment.</p>
+<p><strong>Handoff.</strong> I mapped the work across roles. The coordinator tracks required tasks, while the scheduling Specialist manages site capacity and placement changes.</p>
+<p>I adapted the prototype screens for this fictional example. This example follows the prototype’s division of work. The Specialist checks rotation availability and the coordinator assigns the learner. The sample assumes Maya has met the site requirements. No live records change. <a class="text-link" href="el-portal-prototype.html">Explore the recreated EL Portal prototype</a> for related scheduling and readiness views.</p>
+</details>
+</section>
+<script>
+(()=>{
+ const section=document.getElementById('placement-walkthrough');
+ const controls=section.querySelectorAll('.scenario-picker button');
+ const views=section.querySelectorAll('#placement-view dl');
+ const demo=section.querySelector('#el-demo'), get=id=>section.querySelector('#ed-'+id);
+ const pointer=get('pointer'),play=get('play'),action=get('action');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const row=(label,value,flag=false)=>'<div class="ed-row"><span>'+label+'</span><span class="'+(flag?'ed-tag':'')+'">'+value+'</span></div>';
+ const seats='<div class="ed-seats" aria-hidden="true">'+'<i></i>'.repeat(8)+'</div>';
+ const roles=[
+ {user:'Maya Chen · Learner',nav:['Dashboard','My Rotations','My Compliance','My Schedule'],
+ title:'Welcome, Maya',summary:row('<b>What’s next</b>','Schedule change',true)+row('Willow Creek Clinic','Tue, May 11')+row('Site requirements','1 task to review'),
+ open:'Review my rotation',detail:'My Rotations',body:row('<b>Tue, May 11</b>','Canceled',true)+row('<b>Thu, May 13</b>','Proposed date')+row('Site task','Review clinic policies')},
+ {user:'Jordan Lee · Faculty',nav:['Dashboard','My Rotations','My Tasks','My Schedule'],
+ title:'Welcome, Jordan',summary:row('<b>What’s next</b>','Roster change',true)+row('Clinical skills practice','Tue, May 11')+row('Willow Creek Clinic','1 learner affected'),
+ open:'Review rotation roster',detail:'Rotation roster',body:row('<b>Maya Chen</b>','Needs new date',true)+row('Activity missed','Clinical skills practice')+row('Site notes','Check group assignments')},
+ {user:'Riley Park · Administrator',nav:['Dashboard','Saved Reports','User Management','Template Library'],
+ title:'Rotation capacity',summary:row('<b>Willow Creek Clinic</b>','Thu, May 13')+seats+row('7 of 8 places filled','1 available'),
+ open:'Review capacity report',detail:'Site capacity report',body:row('<b>Thu, May 13</b>','7 of 8 places filled')+seats+row('Readiness','Review needed',true)+row('Scheduling access','Specialist')}
+ ];
+ roles.push({user:'Alex Kim · Specialist',nav:['Dashboard','Rotation Management','Site Management'],
+ title:'Specialist Dashboard',summary:row('<b>Willow Creek Clinic</b>','Published')+row('Maya Chen','Needs new date',true)+row('Proposed rotation','Thu, May 13'),
+ open:'Check Thursday rotation'});
+ const steps=[
+ [roles[3].title,roles[3].summary,roles[3].open],
+ ['Rotation Management',row('<b>Thu, May 13</b>','Willow Creek Clinic')+seats+row('Rotation capacity','7 of 8 filled')+row('Site availability','1 place open'),'Show coordinator handoff'],
+ ['Coordinator review',row('<b>Maya Chen</b>','Thu, May 13')+row('Site requirements','Met in this example')+row('Rotation and site','Space available'),'Show sample assignment'],
+ ['Placement rescheduled',row('<b>Maya Chen</b>','Thu, May 13')+row('Willow Creek Clinic','8 of 8 filled')+row('Assigned by','Coordinator'),'View Maya’s schedule']
+ ];
+ const finalViews=[
+ ['My Schedule',row('<b>Thu, May 13</b>','Assigned')+row('Clinical skills practice','Willow Creek Clinic')+row('Previous date','Tue, May 11 · Canceled')],
+ ['Rotation roster',row('<b>Tue, May 11</b>','Clinical skills practice')+row('Maya Chen','No longer attending')+row('Next step','Review group plan')],
+ ['Site capacity report',row('<b>Thu, May 13</b>','Willow Creek Clinic')+seats+row('8 of 8 places filled','Full')+row('Available places','0')],
+ steps[3]
+ ];
+ const finalNotes=[
+ ['Thursday’s placement is on Maya’s schedule.','Maya reviews the new date and site notes.','Maya prepares for Thursday’s rotation.'],
+ ['Maya is off Tuesday’s attendance list.','Jordan reviews the revised group plan.','Faculty prepare for their assigned groups.'],
+ ['Thursday’s rotation is full.','Riley reviews the updated capacity report.','The placement is complete. No further action is needed.'],
+ ['The coordinator assigned Maya to Thursday.','Alex checks the final count of 8 out of 8.','Maya can review her updated schedule.']
+ ];
+ const originalNotes=Array.from(views,v=>Array.from(v.querySelectorAll('dd'),d=>d.textContent));
+ const context=section.querySelector('.placement-context p'),initial=context.textContent;
+ let current=0,detail=false,step=0,complete=false,anim,inside=false,paused=motion.matches;
+ function stop(){if(anim){anim.onfinish=null;anim.cancel()}anim=null;pointer.setAttribute("hidden","")}
+ function show(){
+   const r=roles[current],special=current===3;
+   const [title,body,label]=complete?finalViews[current]:special?steps[step]:detail?[r.detail,r.body,'Back to dashboard']:[r.title,r.summary,r.open];
+   context.textContent=complete?'Willow Creek Clinic · Maya Chen · Rescheduled for May 13':initial;
+   controls.forEach((control,j)=>{
+     control.classList.toggle('active',current===j);
+     control.setAttribute('aria-pressed',String(current===j));
+     views[j].hidden=current!==j;
+   });
+   views[current].querySelectorAll('dd').forEach((d,i)=>d.textContent=(complete?finalNotes:originalNotes)[current][i]);
+   get('user').textContent=special&&step===2&&!complete?'Coordinator · Sample handoff':r.user;
+   get('title').textContent=title;
+   const nav=special&&step===2&&!complete?['Dashboard','Manage learners']:r.nav;
+   const selected=complete&&current===0?3:Number(complete||detail||special&&step>0);
+   demo.querySelector('.ed-nav').innerHTML=nav.map((name,i)=>'<span class="'+(i===selected?'selected':'')+'">'+name+'</span>').join('');
+   get('content').innerHTML=body;
+   demo.classList.toggle('ed-done',complete);
+   action.textContent=complete?(special?'View Maya’s schedule':'View Specialist summary'):label;
+   play.textContent=complete?'Start over':detail?'Replay':paused?'Play':'Pause';
+   play.setAttribute('aria-label',complete?'Start over with the original placement':play.textContent+' '+controls[current].textContent+' walkthrough');
+ }
+ function run(){
+   stop();
+   if(!inside||paused||detail||complete||document.hidden)return;
+   const rect=demo.getBoundingClientRect(),button=action.getBoundingClientRect();
+   const end='translate('+(button.left-rect.left+button.width*.77)+'px,'+(button.top-rect.top+button.height*.48)+'px)';
+   pointer.toggleAttribute("hidden",motion.matches);
+   anim=pointer.animate([{transform:'translate('+rect.width*.75+'px,85px)',offset:0},{transform:'translate('+rect.width*.75+'px,85px)',offset:.55},{transform:end,offset:.85},{transform:end+' scale(.72)',offset:.94},{transform:end,offset:1}],{duration:3500,easing:'ease-in-out',fill:'forwards'});
+   anim.onfinish=()=>{if(!paused&&!detail)action.click()};
+ }
+ function select(i){current=i;detail=false;step=0;show();run()}
+ controls.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+ action.onclick=()=>{
+   stop();
+   if(complete){select(current===3?0:3);return}
+   if(current===3){step++;complete=step===3}
+   else{detail=!detail;if(!detail)paused=true}
+   show();run();
+ };
+ play.onclick=()=>{
+   if(complete){complete=false;paused=motion.matches;select(0);return}
+   if(detail){detail=false;paused=false}else paused=!paused;
+   show();run();
+ };
+ new IntersectionObserver(([entry])=>{inside=entry.intersectionRatio>=.65;run()},{threshold:.65}).observe(demo);
+ new ResizeObserver(run).observe(demo);
+ document.addEventListener('visibilitychange',run);
+ motion.addEventListener('change',()=>{paused=true;stop();show()});
+ show();
+})();
+</script>
+<style>#atlas-review,#placement-walkthrough{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}#placement-walkthrough>:not(.role-explorer),#placement-walkthrough details,.role-explorer~*{display:none!important}#placement-walkthrough .role-explorer{margin:0!important}#atlas-review{box-shadow:none!important;border-radius:0!important}</style></body></html>

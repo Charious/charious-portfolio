@@ -1,0 +1,32 @@
+html:has(#work-finder[open]){overflow:hidden}
+button.find-work{font:inherit;border:0;cursor:pointer}
+nav button.find-work{background:transparent;color:inherit;padding:0;min-height:44px;white-space:nowrap;font-size:inherit}
+nav button.find-work:hover{text-decoration:underline;text-underline-offset:5px}
+#work-finder{width:min(620px,94vw);max-width:none;max-height:90dvh;padding:0 26px 13px;margin:auto;border:1px solid #ffffff30;border-radius:20px;background:#15171c;color:#fff8ee;box-shadow:0 22px 95px #0007;font:16px/1.35 S,Satoshi,system-ui,sans-serif;text-align:left;overscroll-behavior:contain;scroll-padding-top:110px;box-sizing:border-box}
+#work-finder::backdrop{background:#06060acf;backdrop-filter:blur(5px)}
+#work-finder .wf-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#15171c;padding:23px 0 16px;gap:10px;z-index:1}
+#work-finder .wf-eyebrow{color:#edc495;font:11px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em}
+#work-finder h2{font:inherit;font-size:clamp(23px,4vw,32px);letter-spacing:-.04em;line-height:1.1;margin:7px 0 0;color:inherit}
+#work-finder button{font:inherit;color:inherit;background:none;border:1px solid #ffffff48;border-radius:30px;padding:9px 13px;cursor:pointer;font-size:14px}
+#work-finder .wf-close{font-size:24px;line-height:1;padding:0;flex:0 0 42px;height:42px}
+#work-finder .wf-options{display:flex;gap:7px;flex-wrap:wrap}
+#work-finder button[aria-pressed=true]{background:#f4e7d5;color:#241d18}
+#work-finder .wf-advice{padding:16px 0;line-height:1.45;color:#edc495}
+#work-finder a{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d2d4da;font-size:14px;border-top:1px solid #ffffff23;padding:12px 0;text-decoration:none;line-height:1.4}
+#work-finder strong{font-size:18px;color:#fff8ee;font-weight:500}
+#work-finder span{display:inline-block;color:#edc495;font:11px monospace;margin-left:11px;text-transform:uppercase;letter-spacing:.06em}
+#work-finder b{font:22px S,system-ui;color:#edc495}
+#work-finder a:hover strong{text-decoration:underline;text-underline-offset:3px}
+#work-finder :focus-visible,button.find-work:focus-visible{outline:2px solid #efbc88;outline-offset:2px}
+@media(max-width:670px){
+ header nav button.find-work{font-size:13px}
+ #work-finder{padding:0 16px 9px}
+ #work-finder .wf-options{display:grid;grid-template-columns:1fr 1fr}
+ #work-finder button{padding:9px 2px;font-size:13px}
+ #work-finder .wf-head{padding:15px 0}
+ #work-finder .wf-advice{font-size:15px}
+ #work-finder strong{font-size:16px}
+ .case-page .nav-shell nav>a:first-child{display:none}
+}
+@media(max-width:420px){header nav button.find-work span{display:none}header nav{gap:10px}}
+@media(max-width:365px){header nav a[href="resume.html"]{display:none}}

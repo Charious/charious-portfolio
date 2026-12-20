@@ -1,0 +1,59 @@
+@font-face{font-family:S;src:url(assets/fonts/satoshi-500.woff2)}@font-face{font-family:I;src:url(assets/fonts/instrument-serif-italic.woff2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body,h1,h2,h3,p,figure,ol{margin:0}body{background:#0d0e12;color:#faf5eb;font:clamp(16px,1.34vw,22px)/1.45 S,sans-serif;--gold:#efc591;--gut:6vw}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+header,nav,.links,.facts,.scroll{display:flex;align-items:center}header{position:fixed;inset:0 0 auto;justify-content:space-between;background:#101115e8;backdrop-filter:blur(15px);padding:0 var(--gut);height:68px;font-size:16px;z-index:10;transition:background .3s,color .3s}nav{gap:2.5vw;font-size:15px}header.light{background:#f8f2e9ed;color:#331f2b}.meter{height:2px;position:absolute;bottom:0;left:0;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(var(--read,0))}.light .meter{background:#852e44}
+aside{position:fixed;right:1.3vw;top:50%;transform:translateY(-50%);z-index:8;mix-blend-mode:difference}aside a{display:grid;place-items:center;width:30px;height:32px}aside a:after{content:'';width:5px;height:5px;border-radius:9px;background:#fff8;transition:.3s}aside a[aria-current]:after,aside a:hover:after{height:24px;background:white}
+section{position:relative;isolation:isolate;min-height:100svh;display:grid;align-items:center;overflow:clip;background:#101217}.inner{width:min(88vw,1560px);margin:auto;padding:clamp(100px,12vh,145px) 0 8vh}.paper{color:#281d22;background:#f6f0e7;--gold:#852e44}
+small,.scroll{font:clamp(11px,.97vw,16px)/1.5 monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--gold);display:block}
+h1,h2,h3{font-weight:400;line-height:.99;letter-spacing:-.061em}h1,h2{margin:.3em 0}h1{font-size:clamp(82px,min(9.8vw,16vh),178px)}h2{font-size:clamp(52px,5.9vw,106px)}h3{font-size:clamp(26px,2.45vw,44px);line-height:1.1;margin:16px 0}i{font-family:I,serif;color:var(--gold);font-weight:400;font-style:normal;letter-spacing:-.02em}p{max-width:38ch;opacity:.87}.role{font-size:1.38em;line-height:1.2;margin-bottom:.68em;opacity:1}.links{flex-wrap:wrap;gap:1.25em;margin-top:1.7em;font-size:clamp(15px,1.19vw,21px)}.pill{display:inline-block;border-radius:60px;padding:.85em 1.4em;background:#f6ecdf;color:#231e1a;transition:transform .25s}.paper .pill{background:#641d34;color:white}.pill:hover{transform:translateY(-3px);text-decoration:none}
+.photo{position:absolute;inset:0;z-index:-2;background:url(assets/charious-bio.jpeg) right center/78% auto no-repeat;will-change:transform}#opening{background:#0c0d10}#opening:before,#connect:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0c0d10 22%,#0c0d10ef 33%,transparent 73%),linear-gradient(transparent 72%,#0c0d10)}#opening .inner{padding-bottom:100px}.scroll,.sign{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%)}.scroll{display:flex;gap:14px;font-size:11px}.scroll span{height:34px;width:1px;background:linear-gradient(transparent,#efc591,transparent);background-size:100% 200%;animation:glint 2s infinite}@keyframes glint{from{background-position:0 100%}to{background-position:0 -100%}}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;margin-top:7vh}article{border-top:1px solid #b6a598;padding-top:16px}figure{overflow:hidden}figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}article figure{height:clamp(160px,17vw,310px);margin-bottom:22px}
+.split{display:grid;grid-template-columns:34fr 61fr;gap:5%;align-items:center}.panel{overflow:hidden;min-width:0;border-radius:14px;box-shadow:0 20px 80px #40213218;background:#fff9f5}iframe{display:block;border:0;width:100%;height:510px}
+#work{background:radial-gradient(ellipse at 70% 50%,#22384d,#0c0e14 68%)}#work .panel{box-shadow:0 0 65px #86beff29}#work h2{font-size:clamp(50px,5.5vw,100px)}#placement h2{margin-bottom:.5em}.facts{margin-top:4vh;padding-top:20px;border-top:1px solid #b6a598;justify-content:space-between;gap:12px;font-size:.88em}
+#judgment{background:radial-gradient(circle at 76% 62%,#203447,#101318 49%);min-height:150svh;align-items:start}#judgment .inner{position:sticky;top:0;margin-block:0;min-height:100svh;grid-template-columns:46fr 49fr}ol{list-style:none;padding:0}li{position:relative;padding:1em 1.3em;border-radius:9px;border:1px solid #ffffff36;background:#161e26;font-size:1.23em;transition:background .4s,border-color .4s,box-shadow .4s,opacity .35s,transform .35s}li small{margin-bottom:6px}li+li{margin-top:1.55em}li+li:before{content:'↓';position:absolute;top:-1.58em;left:49%}li.pending{opacity:.76}li.current{border-color:#96cbef;box-shadow:0 0 35px #66b9ff1c}li:last-child.current{border-color:#f2be80;background:#362a20;box-shadow:0 0 55px #fbb85828}
+#reflection .split{grid-template-columns:52fr 40fr;gap:8%}#reflection figure{height:72svh}#reflection p{margin-top:1.4em}#connect{text-align:center}#connect .photo{background:url(assets/chicago-night.jpg) center/cover}#connect:before{background:linear-gradient(#070c17c9,#070c1780,#080c15f2)}#connect h2{font-size:clamp(60px,8vw,145px)}#connect p{margin:auto;max-width:none;font-size:1.2em}#connect .links{justify-content:center}.sign{font-size:30px}
+@media(max-width:950px){
+aside{display:none}.split,#reflection .split,#judgment .split{grid-template-columns:100%;gap:36px}.inner{padding:90px 0 66px}.copy p{max-width:50ch}#work br{display:none}#work br:after{content:' '}#work h2{max-width:14ch}.timeline{grid-template-columns:1fr;gap:35px;margin-top:38px}article figure{height:clamp(200px,52vw,380px)}article p{max-width:50ch}#reflection figure{height:46svh}#judgment{min-height:100svh}#judgment .inner{position:relative}.facts{display:block}.facts small{margin-top:14px}#opening .photo{background-size:cover;background-position:60% center}#opening:before{background:linear-gradient(90deg,#070811da,transparent),linear-gradient(transparent,#08090fbd)}}
+@media(max-width:670px){
+header{height:56px;font-size:14px}nav{gap:14px;font-size:13px}nav a:nth-child(2){display:none}.brand{letter-spacing:-.05em}
+h1{font-size:clamp(64px,17vw,95px);line-height:.87}h2,#work h2{font-size:clamp(43px,11vw,65px)}#opening{align-items:end}#opening .photo{bottom:auto;height:53svh;background-position:65% 25%}#opening:before{background:linear-gradient(transparent 19%,#0c0d1066 30%,#0c0d10 52%)}#opening .inner{padding:34svh 0 70px;margin:0 auto}.role{font-size:20px}.scroll{bottom:14px}.scroll span{height:22px}.links{gap:16px}.pill{padding:.85em 1.1em}#connect h2{font-size:14vw}#connect .links{max-width:245px;margin:34px auto}#connect .pill{width:100%}.sign{font-size:24px}li{font-size:17px}#judgment h2 br{display:none}#judgment h2 i{display:block}.panel{margin-inline:-2vw}#reflection figure{height:40svh}}
+@media(max-width:365px){nav a:first-child{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}#judgment{min-height:100svh}#judgment .inner{position:relative}}
+@media(max-width:670px){#opening .photo{top:54px;height:46svh;background-position:65% 12%}#opening:before{background:linear-gradient(transparent 25%,#0c0d1040 31%,#0c0d10 53%)}#opening .inner{padding-top:38svh}}
+@media(max-height:680px) and (min-width:951px){#judgment .inner{position:relative}#judgment{min-height:100svh}}
+@media(min-width:951px) and (max-height:800px){#judgment .inner{padding-block:78px 36px}li{padding:.78em 1.15em}}
+@media(min-width:951px) and (max-width:1260px){#opening .photo{background-size:90% auto;background-position:130% center}}
+
+/* Keep each scene in native scroll flow, with motion confined to the art. */
+#opening,#connect,figure{view-timeline-name:--shot;view-timeline-axis:block}
+#opening .photo,#connect .photo{will-change:auto}
+#opening:before{pointer-events:none}
+#experience,#placement,#reflection{box-shadow:0 -12px 46px #080b131c}
+#work,#judgment,#connect{box-shadow:0 -10px 42px #22122014}
+#judgment li{transition:background .32s,border-color .32s,box-shadow .32s,opacity .32s}
+@keyframes portrait{from{transform:scale(1)}to{transform:translateY(15%) scale(1.065)}}
+@keyframes skyline{from{transform:translateY(-14%) scale(1.12)}to{transform:none}}
+@keyframes drift{from{transform:translateY(-4%) scale(1.10)}to{transform:translateY(4%) scale(1.10)}}
+@keyframes settle{from{transform:translateY(24px);opacity:.74}to{transform:none;opacity:1}}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ #opening .photo{animation:portrait linear both;animation-timeline:--shot;animation-range:exit 0% exit 100%;transform-origin:67% 34%}
+ #connect .photo{animation:skyline linear both;animation-timeline:--shot;animation-range:entry 0% entry 100%}
+ figure img{animation:drift linear both;animation-timeline:--shot;animation-range:cover}
+ .timeline article,.panel,#reflection figure,#connect .inner{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+ }
+}
+@media(max-width:950px){#opening .photo{transform-origin:50% 20%}}
+@media(max-height:780px) and (min-width:951px){#judgment .inner{position:relative}#judgment{min-height:100svh}}
+figure{position:relative}
+.take{position:absolute;pointer-events:none;transform-origin:50% 50%;isolation:isolate}
+.take>img,.take canvas,.take .focus{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;animation:none!important;transform:none}
+.take .focus{mask-image:radial-gradient(ellipse 29% 80% at 54% 61%,transparent 57%,black 100%);filter:blur(5px)}
+.photo.live{animation:none!important;background-image:none!important}
+#connect:before{background:linear-gradient(#070c1790,#070c1775 55%,#080c15bc)}
+#connect .inner{text-shadow:0 2px 12px #080c15}
+#connect .pill{text-shadow:none}
+@media(prefers-reduced-motion:reduce){.take canvas,.take .focus{display:none}}
+header .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+header .brand img{display:block;border-radius:50%;object-fit:contain;background:white}
+@media(max-width:670px){header .brand img{width:38px;height:38px}header .brand{gap:7px}}
+@media(max-width:435px){header .brand span{display:none}}

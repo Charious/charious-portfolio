@@ -288,14 +288,14 @@ select.modal-sel:focus,input.modal-inp:focus{border-color:var(--t5);background:#
 /* A-15: prefers-reduced-motion */
 @media(prefers-reduced-motion:reduce){.screen{animation:none;}.screen.active{animation:none;}}
 </style>
-</head>
+<link rel="stylesheet" href="clio-mobile.css?v=3"><script src="clio-mobile.js?v=2" defer></script></head>
 <body>
 <a href="#content" class="skip-link">Skip to main content</a>
 <div id="app">
 
 <!-- SIDEBAR -->
 <nav id="sidebar">
-  <div class="sb-brand">
+  <div class="sb-brand"><button id="clio-close" aria-label="Close menu">×</button>
     <div class="sb-icon">C</div>
     <div><div class="sb-txt">Clio</div><div class="sb-sub">Curriculum Map</div></div>
   </div>
@@ -353,7 +353,7 @@ select.modal-sel:focus,input.modal-inp:focus{border-color:var(--t5);background:#
 
 <!-- MAIN -->
 <div id="main">
-  <header id="topbar" role="banner">
+  <header id="topbar" role="banner"><button id="clio-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Clio menu and roles">☰ Menu</button>
     <div class="bc" id="bc"><span>BSN</span><span class="sep" aria-hidden="true">/</span><span class="cur">Dashboard</span></div>
     <div class="tb-r">
       <div class="nb-btn" role="button" tabindex="0" aria-label="Notifications" id="notif-bell" onclick="openNotif()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNotif()}">
@@ -1614,6 +1614,7 @@ var ROLES={
 var staleResolved=false;
 
 function go(s){
+  document.getElementById('content').scrollTop=0;
   SCREENS.forEach(function(id){
     document.getElementById('screen-'+id).classList.toggle('active',id===s);
   });
