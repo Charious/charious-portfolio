@@ -1,0 +1,26 @@
+@media (max-width: 767px) {
+  #view-scenarios .scen-layout {
+    min-width: 0;
+  }
+
+  #view-operations .row {
+    flex-direction: column;
+  }
+
+  #view-operations .prog-label {
+    width: clamp(100px, 36vw, 148px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #cap-view-seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  #cap-view-seg .seg-btn {
+    flex: 1 1 auto;
+    white-space: normal;
+  }
+}
