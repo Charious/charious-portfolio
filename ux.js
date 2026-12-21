@@ -100,7 +100,7 @@ people.forEach((b,i)=>b.onclick=()=>{person=i;render()});render()
       continueLink.target = source.target;
       continueLink.rel = source.rel;
       description.textContent = booking
-        ? 'Calendly will open in a new tab so you can choose a time for a 15-minute Google Meet. Close that tab to return to cmclaurinarchitect.com.'
+        ? 'Calendly will open in a new tab so you can choose a time for a 15-minute Google Meet. After you book, that tab will return to cmclaurinarchitect.com automatically.'
         : isCaseStudy
         ? 'The original case study is on my separate UX portfolio. Continuing will take you away from this site.'
         : 'Continuing will take you to my separate UX portfolio on charious.design.';

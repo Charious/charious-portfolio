@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Schedule a conversation — Charious McLaurin</title>
+<style>
+body{margin:0;background:#090c15;color:white;font:16px/1.5 system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header{padding:16px 5vw;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+a{color:#efc591;text-underline-offset:4px}
+main{flex:1;min-height:0;background:white;color:#151821}
+p{text-align:center;padding:2rem}
+</style>
+</head>
+<body>
+<header><a href="/">← Back to portfolio</a><span>15 minutes · Google Meet</span></header>
+<main class="calendly-inline-widget" data-url="https://calendly.com/charious/15min"></main>
+<template id="fallback"><p>Calendar unavailable. <a style="color:inherit" href="https://calendly.com/charious/15min">Open Calendly directly</a> and use your browser’s Back button to return.</p></template>
+<script>
+const calendar = document.querySelector('main');
+function showFallback() {
+  calendar.replaceChildren(document.querySelector('#fallback').content.cloneNode(true));
+}
+window.addEventListener('message', e => {
+  const frame = calendar.querySelector('iframe');
+  if (!frame || e.origin !== 'https://calendly.com' || e.source !== frame.contentWindow) return;
+  if (e.data?.event !== 'calendly.event_scheduled') return;
+  calendar.innerHTML = '<p role="status">You’re booked! Returning to the portfolio…</p>';
+  setTimeout(() => location.replace('/'), 1800);
+});
+</script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async onerror="showFallback()"></script>
+<noscript><a href="https://calendly.com/charious/15min">Open Calendly directly</a></noscript>
+</body></html>
