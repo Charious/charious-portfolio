@@ -102,6 +102,14 @@
    if(shot.p===p)continue;
    shot.p=p;
    const f=ease(p);
+   if(kind==='bank'){
+    const progress = ease(unit((vh * 0.88 - rect.top) / (vh * 0.68)));
+    plane.style.transformOrigin = '63% 37%';
+    plane.style.transform = motion.matches
+      ? 'none'
+      : `translate3d(${(0.5 - progress) * 3.4}%, ${(0.5 - progress) * 2.2}%, 0) scale(${1.045 + 0.11 * progress})`;
+    continue;
+   }
    plane.style.transformOrigin=portrait?'55% 28%':kind==='board'?'62% 32%':kind==='office'?'49% 14%':'55% 45%';
    plane.style.transform=motion.matches?'none':portrait?'translateY('+(.12*h*p)+'px) scale('+(1+.14*p)+')':last?'scale('+(1.18-.18*f)+')':'translateX('+((f-.5)*5)+'%) scale('+(kind==='office'?1.07+.12*f:1.19-.12*f)+')';
    if(blur)blur.style.opacity=.16+.82*unit(p*2);
