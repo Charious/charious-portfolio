@@ -80,17 +80,31 @@ people.forEach((b,i)=>b.onclick=()=>{person=i;render()});render()
   const notice = document.getElementById('ux-departure');
   const description = document.getElementById('ux-departure-note');
   const continueLink = document.getElementById('ux-departure-link');
+  const title = notice.querySelector('h2');
+  const stay = notice.querySelector('button');
+  const uxTitle = title.textContent;
   let activeLink;
 
-  document.querySelectorAll('.ux-source, .ux-all').forEach(source => {
+  continueLink.addEventListener('click', () => {
+    if (continueLink.target === '_blank') notice.close();
+  });
+
+  document.querySelectorAll('.ux-source, .ux-all, [data-booking]').forEach(source => {
     source.addEventListener('click', event => {
       if (!source.href || typeof notice.showModal !== 'function') return;
       event.preventDefault();
       const isCaseStudy = source.classList.contains('ux-source');
-      description.textContent = isCaseStudy
+      const booking = source.hasAttribute('data-booking');
+      title.textContent = booking ? 'Continue to Calendly?' : uxTitle;
+      stay.textContent = booking ? 'Back to portfolio' : 'Stay here';
+      continueLink.target = source.target;
+      continueLink.rel = source.rel;
+      description.textContent = booking
+        ? 'Calendly will open in a new tab so you can choose a time for a 15-minute Google Meet. Close that tab to return to cmclaurinarchitect.com.'
+        : isCaseStudy
         ? 'The original case study is on my separate UX portfolio. Continuing will take you away from this site.'
         : 'Continuing will take you to my separate UX portfolio on charious.design.';
-      continueLink.textContent = isCaseStudy ? 'Continue to case study ↗' : 'Continue to charious.design ↗';
+      continueLink.textContent = booking ? 'Continue to Calendly ↗' : isCaseStudy ? 'Continue to case study ↗' : 'Continue to charious.design ↗';
       continueLink.href = source.href;
       activeLink = source;
       notice.showModal();
