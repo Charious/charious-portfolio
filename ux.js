@@ -75,3 +75,18 @@ function render(){
 }
 people.forEach((b,i)=>b.onclick=()=>{person=i;render()});render()
 })();
+
+(() => {
+  const source = document.querySelector('.ux-source');
+  const notice = document.getElementById('ux-departure');
+  const continueLink = document.getElementById('ux-departure-link');
+
+  source.addEventListener('click', event => {
+    if (!source.href || typeof notice.showModal !== 'function') return;
+    event.preventDefault();
+    continueLink.href = source.href;
+    notice.showModal();
+  });
+
+  notice.addEventListener('close', () => source.focus({preventScroll: true}));
+})();
