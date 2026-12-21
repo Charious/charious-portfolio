@@ -7,7 +7,7 @@ const projects={
  ibm:['IBM','Enterprise modernization','assets/ux-ibm.jpg','Grayscale IBM dashboard wireframe showing progress and task groups','technology','Where do I pick up my work?','Inconsistent tools pushed teams toward workarounds. I led a cross-functional redesign to consolidate features, standardize patterns and improve data entry with validation and defaults.','47% reduction in task errors','See progress','The wireframe puts completed and remaining work above the task list so a returning user can get oriented first.','64% 19%','Inspect tasks','The grouped task list separates completed items from everything else. The placeholder text keeps this review focused on structure.','49% 57%']
 };
 const q=s=>document.querySelector('#ux '+s);
-const links=[...document.querySelectorAll('#ux .ux-choices a')];
+const links=[...document.querySelectorAll('#ux .ux-choices a[href^="#ux-"]')];
 const controls=[...document.querySelectorAll('#ux .ux-tools button')];
 let current;
 function focusView(n){
@@ -77,16 +77,25 @@ people.forEach((b,i)=>b.onclick=()=>{person=i;render()});render()
 })();
 
 (() => {
-  const source = document.querySelector('.ux-source');
   const notice = document.getElementById('ux-departure');
+  const description = document.getElementById('ux-departure-note');
   const continueLink = document.getElementById('ux-departure-link');
+  let activeLink;
 
-  source.addEventListener('click', event => {
-    if (!source.href || typeof notice.showModal !== 'function') return;
-    event.preventDefault();
-    continueLink.href = source.href;
-    notice.showModal();
+  document.querySelectorAll('.ux-source, .ux-all').forEach(source => {
+    source.addEventListener('click', event => {
+      if (!source.href || typeof notice.showModal !== 'function') return;
+      event.preventDefault();
+      const isCaseStudy = source.classList.contains('ux-source');
+      description.textContent = isCaseStudy
+        ? 'The original case study is on my separate UX portfolio. Continuing will take you away from this site.'
+        : 'Continuing will take you to my separate UX portfolio on charious.design.';
+      continueLink.textContent = isCaseStudy ? 'Continue to case study ↗' : 'Continue to charious.design ↗';
+      continueLink.href = source.href;
+      activeLink = source;
+      notice.showModal();
+    });
   });
 
-  notice.addEventListener('close', () => source.focus({preventScroll: true}));
+  notice.addEventListener('close', () => activeLink?.focus({preventScroll: true}));
 })();
