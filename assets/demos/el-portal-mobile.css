@@ -1,0 +1,38 @@
+body {
+  width: min(100%, var(--el-frame-width, 100%));
+  container-type: inline-size;
+}
+.el-menu { display: none; }
+
+@container (max-width: 720px) {
+  #shell { flex-direction: column; }
+  #sidebar { display: none; width: 100%; border-right: 0; }
+  #sidebar.el-menu-open { display: flex; order: 1; }
+  #main { display: contents; }
+  #topbar { order: 0; padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
+  #impBanner { order: 2; }
+  #content { order: 3; padding: 12px; overflow-wrap: anywhere; }
+  #sidebar .brand span, #sidebar .navlabel { display: inline; }
+  #sidebar #navlist { max-height: 45vh; }
+  #topbar .el-menu { display: inline-flex; }
+  #topbar .searchbox { order: 1; flex: 1 0 100%; min-width: 0; }
+  .searchbox input { min-width: 0; width: 100%; }
+  .card { padding: 12px; min-width: 0; }
+  .card-title-row, #content [style*="display:flex"], .impersonation-banner { flex-wrap: wrap; }
+  #content [style*="min-width"], #content .searchbox { min-width: 0 !important; }
+  .grid-2,.grid-3,.grid-4,.grid-5,
+  #content [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  input, select, textarea { max-width: 100%; }
+  .tablewrap { overflow: visible; }
+  .tablewrap table, .tablewrap tbody, .tablewrap tr { display: block; width: 100%; }
+  .tablewrap thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .tablewrap tbody tr { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+  .tablewrap tbody td { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; padding: 8px; white-space: normal; }
+  .tablewrap td[data-column]:not([data-column=""])::before {
+    content: attr(data-column);
+    flex-basis: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+}

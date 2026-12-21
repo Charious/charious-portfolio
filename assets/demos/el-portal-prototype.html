@@ -202,7 +202,16 @@ table tr.clickable:hover{background:var(--surface-2);cursor:pointer;}
 .drawer-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;}
 .drawer-body{padding:20px 24px;}
 </style>
-</head>
+<link rel="stylesheet" href="el-portal-mobile.css">
+<script>
+window.addEventListener('message', event => {
+  if (event.source !== parent || event.data?.type !== 'el-portal-width') return;
+  const width = event.data.width;
+  if (Number.isFinite(width) && width > 0) {
+    document.documentElement.style.setProperty('--el-frame-width', width + 'px');
+  }
+});
+</script></head>
 <body>
 <div id="loginScreen"></div>
 <div id="shell" class="hidden">
@@ -728,7 +737,7 @@ function tableHtml(headers, rows, opts){
   h+='</tr></thead><tbody>';
   rows.forEach(function(row){
     h += '<tr'+(row.onclick? ' class="clickable" onclick="'+row.onclick+'"':'')+'>';
-    row.cells.forEach(function(c){ h+='<td>'+c+'</td>'; });
+    row.cells.forEach(function(c, index){ h+='<td data-column="'+esc(headers[index] || '')+'">'+c+'</td>'; });
     h+='</tr>';
   });
   h+='</tbody></table></div>';
@@ -1012,14 +1021,21 @@ function canImpersonate(){
   if(state.role==='Coordinator' || state.role==='Admin' || state.role==='Super Admin'){ var u=getUser(state.userId); return u && u.impersonationGranted; }
   return false;
 }
+function toggleElMenu(){
+  const sidebar = document.getElementById('sidebar');
+  const button = document.querySelector('.el-menu');
+  const open = sidebar.classList.toggle('el-menu-open');
+  button.setAttribute('aria-expanded', open);
+}
 function renderTopbar(){
+  document.getElementById('sidebar').classList.remove('el-menu-open');
   var role = activeRole();
   var actorId = activeActorId();
   var unread = unreadCount(role, actorId);
   var staffSearch = (role!=='Learner') ? '<div class="searchbox" onclick="App.goSearch()"><span>'+ic("search")+'</span><input placeholder="Learner Search" readonly style="cursor:pointer;"/></div>' : '';
   var impBtn = canImpersonate() ? '<button class="btn btn-sm" onclick="App.openImpersonateModal()">View as</button>' : '';
   var html =
-    staffSearch + '<div class="spacer"></div>' + impBtn +
+    '<button class="btn el-menu" aria-expanded="false" aria-controls="sidebar" onclick="App.toggleElMenu()">Menu</button>' + staffSearch + '<div class="spacer"></div>' + impBtn +
     '<span class="role-pill">'+esc(role)+(state.impersonating?' (impersonating)':'')+'</span>'+
     '<button class="iconbtn" title="Toggle theme" onclick="App.toggleTheme()">'+(state.theme==='light'?''+ic("moon")+'':''+ic("sun")+'')+'</button>'+
     '<button class="iconbtn" title="Notifications" onclick="App.goNotifications()" style="position:relative;">'+ic("bell")+''+(unread? '<span style="position:absolute;top:0;right:0;width:8px;height:8px;background:var(--danger);border-radius:50%;"></span>':'')+'</button>'+
@@ -2752,6 +2768,7 @@ window._searchQuery=''; window._lastReport=null; window._compSearch=''; window._
 
 var App = {
   onLoginRoleChange: function(){ populateLoginUserField(); },
+  toggleElMenu: toggleElMenu,
   doLogin: function(){
     var role = document.getElementById('loginRole').value;
     var userId = document.getElementById('loginUser').value;
