@@ -387,6 +387,7 @@ textarea{resize:vertical;min-height:78px;line-height:1.5}
 [data-reduce-motion="true"] *{animation:none!important;transition:none!important}
 [data-dyslexia="true"] body,[data-dyslexia="true"] #main{letter-spacing:.04em;word-spacing:.12em;line-height:1.85}
 </style>
+<link rel="stylesheet" href="ai-video-mobile.css">
 </head>
 <body>
 <div id="shell">
@@ -885,6 +886,17 @@ function renderMain(){
   var m=document.getElementById('main');
   var fn = VIEWS[S.view];
   m.innerHTML = fn ? fn() : viewNotFound();
+  m.querySelectorAll('.table-wrap table').forEach(function(table) {
+    if (!table.tHead) return;
+    const headers = Array.from(table.tHead.rows[0].cells);
+    for (const body of table.tBodies) {
+      for (const row of body.rows) {
+        Array.from(row.cells).forEach(function(cell, index) {
+          cell.dataset.column = headers[index]?.textContent.trim() || '';
+        });
+      }
+    }
+  });
   applyChrome();
 }
 function applyChrome(){
@@ -1607,7 +1619,7 @@ function viewStudentReview(){
   + tabBar('rev',['Due today','Overdue','Upcoming','All'],'Due today') + rows
   + '<div class="section-head"><div class="section-title">How intervals are chosen</div></div>'
   + '<div class="card"><div class="flex g8 wrap">'+['Same session','Next day','3 days','7 days','14 days','30 days'].map(function(x,i){
-      return '<div class="card-alt" style="flex:1;min-width:110px;text-align:center"><div class="fw8 strong">'+x+'</div><div class="fs11 subtle mt4">'+(i<2?'Weak recall':i<4?'Building':'Stable')+'</div></div>'; }).join('')+'</div>'
+      return '<div class="card-alt review-summary-tile" style="flex:1;min-width:110px;text-align:center"><div class="fw8 strong">'+x+'</div><div class="fs11 subtle mt4">'+(i<2?'Weak recall':i<4?'Building':'Stable')+'</div></div>'; }).join('')+'</div>'
     + '<div class="fs12 muted lh16 mt12">An item moves to a longer interval when you recall it correctly and rate your confidence honestly. It moves back when recall drops or a session is missed.</div></div>';
 }
 /* ── EXAM PREP ─────────────────────────────────────────── */
@@ -3565,7 +3577,7 @@ function viewStudentCommons(){
   + '</div>';
 
   return pageHead('Learning Commons','Your study groups, classmates, and live sessions. Join friends or find someone to study with.')
-  + '<div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">'
+  + '<div class="commons-columns" style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">'
     + left + center + right + '</div>';
 }
 
