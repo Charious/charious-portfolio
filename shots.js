@@ -102,7 +102,7 @@
    if(shot.p===p)continue;
    shot.p=p;
    const f=ease(p);
-   if(kind==='bank'){
+   if(kind==='bank'||kind==='classroom'){
     const progress = ease(unit((vh * 0.88 - rect.top) / (vh * 0.68)));
     plane.style.transformOrigin = '63% 37%';
     plane.style.transform = motion.matches
@@ -133,7 +133,7 @@
   if(img.complete&&img.naturalWidth)mount();else img.addEventListener('load',mount,{once:true})
  }
  setup(document.querySelector('#opening .photo'),'studio','charious-bio.jpeg');
- document.querySelectorAll('figure').forEach((a,i)=>setup(a,['bank','office','board','office'][i]));
+ document.querySelectorAll('figure').forEach((a,i)=>setup(a,['bank','office','board','classroom'][i]));
  setup(document.querySelector('#connect .photo'),'city','chicago-night.jpg');
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);motion.addEventListener('change',schedule);
  new ResizeObserver(schedule).observe(document.body);
